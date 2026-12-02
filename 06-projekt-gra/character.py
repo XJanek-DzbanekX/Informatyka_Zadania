@@ -10,4 +10,3 @@ def sprawdzanie_czy_mozna()->str:
             print("coś poszło nie tak :/")
             continue
         return kandydat
-print(sprawdzanie_czy_mozna())
