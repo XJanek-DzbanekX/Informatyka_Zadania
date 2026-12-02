@@ -25,8 +25,8 @@ def zmiana_hp()->None:
 #robimy hb
 def pasek()->str:
     full = "\u2588"
-    half = "\u2591"
+    empty = "\u2591"
     dlugosc = 20
     wypelnienie = (current / max) * dlugosc
-    bar = full * int(wypelnienie) + half * (int(dlugosc - wypelnienie))
+    bar = full * int(wypelnienie) + empty * (int(dlugosc - wypelnienie))
     return bar
