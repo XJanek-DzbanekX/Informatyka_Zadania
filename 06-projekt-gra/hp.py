@@ -29,4 +29,5 @@ def pasek()->str:
     dlugosc = 20
     wypelnienie = (current / max) * dlugosc
     bar = full * int(wypelnienie) + empty * (int(dlugosc - wypelnienie))
-    return bar
+
+
