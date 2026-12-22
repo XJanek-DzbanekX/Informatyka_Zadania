@@ -1,15 +1,15 @@
 
-class Postac:
+class Character:
     
     
-    def __init__(self, current:int, max_hp:int):
-        self.current = current
+    def __init__(self, max_hp:int):
+        self.current = max_hp
         self.max_hp = max_hp
-
+        self.color = "\033[32m" # zielony
     
     
     #sprawdzanie czy postać żyje
-    def czy_niezyje(self)->bool:
+    def dead(self)->bool:
         if self.current <= 0:
             return True
         return False
@@ -17,7 +17,7 @@ class Postac:
     
     
     #sprawdzanie czy postać nie ma zadużo życia
-    def czy_zaduzo(self)->bool:
+    def to_much(self)->bool:
         if self.current > self.max_hp:
             return True
         return False
@@ -25,34 +25,34 @@ class Postac:
     
     
     #jakiekolwiek zmiany z hap są tu
-    def zmiana_hp(self,change:int)->None:
+    def changing_hp(self,change:int)->None:
         self.current
         self.current += change
         print(self.current)
-        if self.czy_zaduzo():
+        if self.to_much():
             self.current = 100
-        elif self.czy_niezyje():
+        elif self.dead():
             print("THE END")
 
     
     
     #robimy hb gracza
-    def pasek_gracz(self)->str:
+    def player_bar(self)->str:
         full = "\u2588"
         empty = "\u2591"
-        dlugosc = 20
-        wypelnienie = (self.current / self.max_hp) * dlugosc
-        bar = "\033[32m" + full * int(wypelnienie) + empty * (int(dlugosc - wypelnienie)) + " - " + str(self.current) + "\033[0m"
+        length = 20
+        fill = (self.current / self.max_hp) * length
+        bar = self.color + full * int(fill) + empty * (int(length - fill)) + " - " + str(self.current) + "\033[0m"
         return bar
 
 
     #robimy pasek przeciwnika
-    def pasek_enemy(self)->str:
+    def enemy_bar(self)->str:
         full = "\u2588"
         empty = "\u2591"
-        dlugosc = 20
-        wypelnienie = (self.current / self.max_hp) * dlugosc
-        bar = "\033[91m" + str(self.current) + " - " + empty * (int(dlugosc - wypelnienie)) + full * int(wypelnienie) + "\033[0m"
+        length = 20
+        fill = (self.current / self.max_hp) * length
+        bar = "\033[91m" + str(self.current) + " - " + empty * (int(length - fill)) + full * int(fill) + "\033[0m"
         return bar
 
 

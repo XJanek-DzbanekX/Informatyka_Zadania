@@ -1,4 +1,4 @@
-from world import Lokalizacja
+from world import Place
 from world import *
 from hp import *
 
@@ -74,11 +74,11 @@ from hp import *
 
 
 
-gracz = Postac(100, 100)
+player = Character(100)
 current_lokalizacja = skrzyzowanie1
 
-while not gracz.czy_niezyje():
-    current_lokalizacja = current_lokalizacja.jak_w_lokalizacji(gracz)
+while not player.dead():
+    current_lokalizacja = current_lokalizacja.while_in_place(player)
     print("gej")
 
 
