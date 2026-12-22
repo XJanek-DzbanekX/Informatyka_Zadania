@@ -1,11 +1,11 @@
 
-class Hp:
+class Postac:
     
     
-    def __init__(self, current:int, max_hp:int, change:int):
+    def __init__(self, current:int, max_hp:int):
         self.current = current
         self.max_hp = max_hp
-        self.change = change
+
     
     
     #sprawdzanie czy postać żyje
@@ -29,9 +29,9 @@ class Hp:
         self.current
         self.current += change
         print(self.current)
-        if Hp.czy_zaduzo():
+        if self.czy_zaduzo():
             self.current = 100
-        elif Hp.czy_niezyje():
+        elif self.czy_niezyje():
             print("THE END")
 
     
@@ -57,4 +57,3 @@ class Hp:
 
 
 
-Hp.pasek_enemy()

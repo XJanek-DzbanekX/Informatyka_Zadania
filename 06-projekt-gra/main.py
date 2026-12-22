@@ -74,11 +74,11 @@ from hp import *
 
 
 
-
+gracz = Postac(100, 100)
 current_lokalizacja = skrzyzowanie1
 
-while not Hp.czy_niezyje():
-    current_lokalizacja = current_lokalizacja.jak_w_lokalizacji()
+while not gracz.czy_niezyje():
+    current_lokalizacja = current_lokalizacja.jak_w_lokalizacji(gracz)
     print("gej")
 
 

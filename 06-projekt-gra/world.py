@@ -23,7 +23,7 @@ class Lokalizacja:
 
 
 # wszystkie działania które się dzieją w danej lokalizacji
-    def jak_w_lokalizacji(self)->Lokalizacja:
+    def jak_w_lokalizacji(self, gracz:Postac)->Lokalizacja:
         print(self.opis)
         opcje = ""
         for i in range(len(self.mozliwosci)):
@@ -55,10 +55,10 @@ class Arena(Lokalizacja):
 
 
 # wszystko odnośnie walki
-    def jak_w_lokalizacji(self)->Lokalizacja:
+    def jak_w_lokalizacji(self, gracz:Postac)->Lokalizacja:
         goblins_hp = 75
         while goblins_hp > 0:
-            print(Hp.pasek_gracz(), "               ", Hp.pasek_enemy())
+            print(gracz.pasek_gracz(), "               ", gracz.pasek_enemy())
             print("wybierz cios, który powali goblina. Gobliny są zwinne ale mało odporne na obrażenia... planuj mądrze")
             inp = int(input("1 - podbródkowy   ").strip())
             print()
@@ -66,7 +66,7 @@ class Arena(Lokalizacja):
                 goblins_hp -= 25
             print("goblin zadał ci cios podbródkowy - straciłes 25hp", "\n")
             sleep(1)
-            Hp.zmiana_hp(-25)
+            Postac.zmiana_hp(-25)
         print("ZABIŁES GO - WYGRALES")
         
         
