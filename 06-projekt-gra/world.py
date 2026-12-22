@@ -58,7 +58,7 @@ class Arena(Lokalizacja):
     def jak_w_lokalizacji(self)->Lokalizacja:
         goblins_hp = 75
         while goblins_hp > 0:
-            print(pasek(), "               ", goblins_hp)
+            print(Hp.pasek_gracz(), "               ", Hp.pasek_enemy())
             print("wybierz cios, który powali goblina. Gobliny są zwinne ale mało odporne na obrażenia... planuj mądrze")
             inp = int(input("1 - podbródkowy   ").strip())
             print()
@@ -66,7 +66,7 @@ class Arena(Lokalizacja):
                 goblins_hp -= 25
             print("goblin zadał ci cios podbródkowy - straciłes 25hp", "\n")
             sleep(1)
-            zmiana_hp(-25)
+            Hp.zmiana_hp(-25)
         print("ZABIŁES GO - WYGRALES")
         
         
